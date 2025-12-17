@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>RS</title>
+    </head>
+    <link rel="stylesheet" href="style.css">
+    <body>
+        <div id="container">  
+            <h2>Antrian</h2>
+                <input id="dataNama" placeholder="masukan nama">
+                <input id="noAntrian" placeholder="nomor antrian">
+                <button id="tambahData" onclick="tambahData()">Tambah</button>
+                <button id="urutkanData" onclick="urutkanData()">Urut</button>
+    
+                <br><br>
+    
+                <input id="cariData" placeholder="cari nama">
+                <button id="btnSearch" onclick="cariData()">Cari</button>
+    
+                <p id="outputData"></p>
+
+        </div>
+    <!------------------------------###------------------------------------->
+    <button id="toggle" onclick="toggle()">Tampilkan Hasil Refactoring</button>
+    <!------------------------------###------------------------------------->
+    <div id="table" >
+        <table border="1" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama attribute | variabel</th>
+                    <th>Fungsi</th>
+                    <th>Keterbacaan</th>
+                    <th>Refactoring</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>attribute id= "a, b, e, g"</td>
+                    <td>ambil nilai input, styling, event listener</td>
+                    <td>mudah dibaca, sulit dipahami</td>
+                    <td>id="dataNama" | id="noAntrian"| id="cariData" | id="outputData"</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>function c(), d(), h(), f()</td>
+                    <td>memanggil function javascript</td>
+                    <td>mudah dibaca, sulit dipahami</td>
+                    <td>function tambahData(), urutkanData(), cariData(), hasil()</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>let x, let n, let q, let s, let o </td>
+                    <td>mendeklarasikan variabel untuk menyimpan data, menyimpan nilai input</td>
+                    <td>mudah dibaca, sulit dipahami</td>
+                    <td>let nama, let nomor, let search, let output</td>
+                </tr>
+                <tr>
+                    <td colspan="5">
+                        <pre>
+    disini bisa kita simpulkan bahwa, clean code adalah bagian terpenting dalam menulis kode program.
+    tujuan nya adalah supaya kode mudah terbaca dan dipahami oleh orang selain kita si pembuat.
+    study kasus nomor antrian rumah sakit seperti diatas, belum terlalu banyak kode yang di tulis
+    bayangkan jika lebih banyak? penggunaan attribute, function yang mudah di pahami juga bagus untuk proses styling pada css.
+</pre>
+
+            </td>
+        </tr>
+    </tbody>
+    </table>
+    </div>
+    <!------------------------------###------------------------------------->
+    
+    <script>
+let data = [];
+
+function tambahData() {
+    let nama = document.getElementById("dataNama").value;
+    let nomor = Number(document.getElementById("noAntrian").value);
+    data.push({nama:nama, nomor:nomor});
+    hasil();
+}
+
+
+function urutkanData() {
+    for (let i = 0; i < data.length; i++) {
+        for (let j = i + 1; j < data.length; j++) {
+            if (data[i].nomor > data[j].nomor) {
+                let t = data[i];
+                data[i] = data[j];
+                data[j] = t;
+            }
+        }
+    }
+    hasil();
+}
+
+function cariData() {
+    let search = document.getElementById("cariData").value.toLowerCase();
+    let boolean = false;
+
+    for (let i = 0; i < data.length; i++) {
+        if (data[i].nama.toLowerCase() === search) {
+            alert("Ada, no antrian: " + data[i].nomor);
+            boolean = true;
+        }
+    }
+
+    if (!boolean) {
+        alert("Tidak ada");
+    }
+}
+
+
+function hasil() {
+    let output = "";
+    for (let i = 0; i < data.length; i++) {
+        output += data[i].nomor + " - " + data[i].nama + "<br>";
+    }
+    document.getElementById("outputData").innerHTML = output;
+}
+
+function toggle() {
+  document.getElementById("table").classList.toggle("hidden");
+}
+
+</script>
+
+</body>
+</html>
